@@ -1,67 +1,145 @@
 # Lucid JP
 
-[デジタル庁デザインシステム（DADS）](https://design.digital.go.jp/dads/)が定めるアクセシビリティ要件とタイポグラフィを尊重した、日本語サイト向けのシンプルな Hugo テーマです。ブログと Wiki をひとつのサイトで運用できます。
+日本語サイト向けのシンプルな Hugo テーマです。ブログと Wiki をひとつのサイトで運用できます。
 
+[デジタル庁デザインシステム（DADS）](https://design.digital.go.jp/dads/)が定めるアクセシビリティ要件とタイポグラフィを尊重して作られています。
+
+- デモ: https://takahisa.github.io/hugo-theme-lucid-jp/
+- リポジトリ: https://github.com/takahisa/hugo-theme-lucid-jp
+- 必要なもの: Hugo 0.146.0 以上（標準版で可）。**Node.js は不要です**
+
+> [!NOTE]
 > 本テーマは DADS をもとにした**非公式**テーマです。デジタル庁が作成・推奨・保証するものではありません。
-> 出典：デジタル庁デザインシステムウェブサイト https://design.digital.go.jp/dads/ をもとに hugo-lucid-jp contributors 作成
 
 ## 特徴
 
-- **日本語の組版**: 本文 16px・行間 1.7・字間 0.02em、見出しは DADS の見出しスケールに準拠
-- **アクセシビリティ**: 文字のコントラスト 4.5:1 以上、操作要素の枠線 3:1 以上、濃い線 3px + 淡い indigo のリングによるフォーカス表示（DADS の二重リング方式を細身にしたもの。WCAG 2.4.7 / 1.4.11 / 2.4.13）、操作対象 44px 以上、常に下線のあるリンク、本文へスキップ、`prefers-reduced-motion` / 強制カラーモード対応
-- **ブログ**: 記事一覧・ページ送り・タグ／カテゴリ・関連記事・前後の記事・読了時間
-- **Wiki**: 入れ子のサイドバーナビ、パンくず、目次（表示中の見出しをハイライト）、「このページを編集」リンク
-- **サイト内検索**: ビルド時にインデックスを生成し、ブラウザ内で検索（外部サービス不要）。ヘッダーの検索窓は入力中に候補を表示（WAI-ARIA APG のコンボボックスパターンに準拠。キーボード・スクリーンリーダー対応）
-- **Node.js 不要**: 素の CSS / JS のみ。Hugo（標準版）だけでビルドできます
-- **落ち着いた配色**: [Radix Colors](https://www.radix-ui.com/colors) の無彩色（slate）を基調に、アクセント（indigo）は本文リンク・主ボタン・現在地・フォーカスだけに使用。すべての組み合わせを WCAG 2.x のコントラスト比で検証済み。CSS 変数で変更できます
+- **読みやすい日本語の組版**: 本文 16px・行間 1.7・字間 0.02em。1 行はおよそ 47 字まで
+- **アクセシビリティ**
+  - 文字のコントラスト比 4.5:1 以上、操作要素の枠線 3:1 以上（WCAG 2.x で検証済み）
+  - キーボード操作時に見失わないフォーカス表示（濃い線 + 淡いリング）
+  - 操作できる部分は 44px 以上、リンクには常に下線
+  - 「本文へスキップ」リンク、動きを減らす設定・強制カラーモードに対応
+- **ブログ**: 記事一覧とページ送り、タグ・カテゴリ、関連記事、前後の記事、読了時間、RSS
+- **Wiki**: 階層のあるサイドバー、パンくずリスト、目次（表示中の見出しを強調）、「このページを編集」リンク
+- **サイト内検索**: 外部サービスなしでブラウザ内で検索。ヘッダーの検索窓には入力中に候補を表示（キーボード・スクリーンリーダー対応）
+- **落ち着いた配色**: 無彩色を基調に、アクセントカラーは要所だけに使用。CSS 変数で変更できます
+- **書くための部品**: 注意書き（コールアウト）、折りたたみ、ボタン、手順。GitHub 形式のアラート記法にも対応
 
-## 必要なもの
+## クイックスタート
 
-- Hugo 0.146.0 以上（標準版で可）
-- Hugo は [aqua](https://aquaproj.github.io/) で管理しています: `aqua i -l`
+### 1. Hugo をインストールする
 
-## 使い方
+[Hugo の公式手順](https://gohugo.io/installation/)に従ってインストールします。[aqua](https://aquaproj.github.io/) を使う場合は次のとおりです。
 
 ```sh
-git submodule add <このリポジトリの URL> themes/hugo-lucid-jp
+aqua init
+aqua g -i gohugoio/hugo
+aqua i -l
 ```
 
-`hugo.toml`:
+### 2. サイトを作ってテーマを追加する
+
+```sh
+hugo new site my-site
+cd my-site
+git init
+git submodule add https://github.com/takahisa/hugo-theme-lucid-jp.git themes/hugo-lucid-jp
+```
+
+### 3. `hugo.toml` を設定する
 
 ```toml
-theme = "hugo-lucid-jp"
+baseURL = "https://example.com/"
+locale = "ja-JP"
 defaultContentLanguage = "ja"
-hasCJKLanguage = true   # 日本語の要約・読了時間を正しく計算
+title = "サイト名"
+theme = "hugo-lucid-jp"
+
+# 日本語の要約・読了時間を正しく計算する（必須）
+hasCJKLanguage = true
+summaryLength = 70
 
 [params]
-  description = "サイトの説明"
-  mainSections = ["posts"]
+  description = "サイトの説明。ホームと検索結果に表示されます"
+
+# 日本語の文中で改行しても余計な空白が入らないようにする（推奨）
+[markup.goldmark.extensions.cjk]
+  enable = true
+  eastAsianLineBreaks = true
 
 [[menus.main]]
   name = "ブログ"
   pageRef = "/posts"
   weight = 10
+[[menus.main]]
+  name = "Wiki"
+  pageRef = "/wiki"
+  weight = 20
 ```
 
-### Wiki セクション
+> [!IMPORTANT]
+> `hasCJKLanguage` と `markup` の設定はテーマ側からは引き継がれません。サイト側の `hugo.toml` に書いてください。
 
-任意のセクションの `_index.md` で `type: wiki` を cascade します。
+### 4. コンテンツを作ってプレビューする
 
-```yaml
+```sh
+hugo new content posts/hello.md
+hugo server -D
+```
+
+http://localhost:1313/ を開きます。`hugo new content` で作った記事は下書き（`draft = true`）なので、`-D` を付けると表示されます。公開するときは `draft` を `false` にするか、行ごと削除してください。
+
+## コンテンツの書き方
+
+### ブログ記事
+
+`content/posts/` に置いた記事がブログとして表示されます（`params.mainSections` で変更できます）。
+
+```markdown
+---
+title: "記事のタイトル"
+date: 2026-12-31
+description: "一覧や検索エンジン向けの説明（省略すると本文の冒頭）"
+tags: ["お知らせ", "Hugo"]
+categories: ["リリース"]
+---
+本文
+```
+
+### Wiki
+
+任意のセクションの `_index.md` で `type: wiki` を cascade すると、そのセクション以下が Wiki レイアウトになります。
+
+```markdown
 ---
 title: "Wiki"
+description: "ホームのカード表示に使われる説明"
 cascade:
   type: wiki
 ---
 ```
 
-ページの並び順は `weight` で指定します。
+- フォルダの階層がそのままサイドバーのツリーになります。サブフォルダには `_index.md` を置いてください
+- 並び順は front matter の `weight` で指定します（小さいほど上）
+- `params.editURL` を設定すると、各ページに「このページを編集」リンクが付きます
+
+```
+content/wiki/
+├── _index.md            # type: wiki を cascade
+├── getting-started/
+│   ├── _index.md        # weight: 10
+│   ├── install.md
+│   └── configuration.md
+└── guides/
+    ├── _index.md        # weight: 20
+    └── shortcodes.md
+```
 
 ### 検索ページ
 
-`content/search.md` を作成すると、ヘッダーに検索欄が表示されます。
+`content/search.md` を作ると、ヘッダーに検索窓が表示され、サイト内検索が使えるようになります。検索インデックスはビルド時に自動で作られるので、`outputs` の設定は不要です。
 
-```yaml
+```markdown
 ---
 title: "検索"
 layout: "search"
@@ -69,59 +147,219 @@ searchExclude: true
 ---
 ```
 
-### パラメータ
+検索の対象から外したいページには `searchExclude: true` を書きます。
+
+### ページ単位の設定
+
+| front matter | 説明 |
+| --- | --- |
+| `description` | ページの説明（meta description・一覧の要約） |
+| `toc` | `false` で目次を表示しない |
+| `searchExclude` | `true` で検索の対象から外す |
+| `image` | SNS 共有用の画像（OGP） |
+| `weight` | 並び順（Wiki のサイドバーなど） |
+
+## ショートコードと記法
+
+### コールアウト（注意書き）
+
+```markdown
+{{</* callout type="warning" title="ご注意" */>}}
+本文には **Markdown** が使えます。
+{{</* /callout */>}}
+```
+
+`type` は `info`（既定）・`success`・`warning`・`error` です。GitHub 形式のアラートも同じ見た目で表示されます。
+
+```markdown
+> [!NOTE]
+> 補足情報です。
+```
+
+`[!NOTE]` `[!TIP]` `[!IMPORTANT]` `[!WARNING]` `[!CAUTION]` に対応しています。
+
+### 折りたたみ
+
+```markdown
+{{</* details summary="よくある質問：Node.js は必要ですか？" */>}}
+いいえ。Hugo だけでビルドできます。
+{{</* /details */>}}
+```
+
+### ボタン
+
+```markdown
+{{</* button href="/wiki/" */>}}使い方を見る{{</* /button */>}}
+{{</* button href="/posts/" variant="secondary" */>}}ブログを読む{{</* /button */>}}
+```
+
+`variant` は `primary`（既定）・`secondary`・`tertiary` です。`href` にサイト内のページを指定すると、正しい URL に変換されます。
+
+### 手順
+
+```markdown
+{{</* steps */>}}
+1. 最初の手順
+2. 次の手順
+3. 最後の手順
+{{</* /steps */>}}
+```
+
+## 設定パラメータ
+
+`hugo.toml` の `[params]` で指定します。
 
 | 名前 | 既定値 | 説明 |
 | --- | --- | --- |
-| `description` | なし | サイトの説明（ホーム・meta） |
+| `description` | なし | サイトの説明 |
 | `mainSections` | `["posts"]` | ブログとして扱うセクション |
-| `homeRecentPosts` | `5` | ホームに表示する記事数 |
-| `toc` | `true` | 目次を表示（ページ側で `toc: false` 可） |
-| `googleFonts` | `true` | Noto Sans JP / Noto Sans Mono を Google Fonts から読み込む |
-| `editURL` | なし | 編集リンク。`{path}` がファイルパスに置換されます |
-| `showDadsCredit` | `true` | フッターに非公式表記・出典を表示 |
-| `searchSuggestions` | `true` | ヘッダーの検索窓に入力中の候補を表示 |
-| `logo` / `favicon` / `ogImage` | なし | 画像のパス |
-| `ogLocale` | `ja_JP` | `og:locale` |
+| `homeRecentPosts` | `5` | ホームに表示する最新記事の数 |
+| `toc` | `true` | 目次を表示する |
+| `searchSuggestions` | `true` | ヘッダーの検索窓に入力中の候補を表示する |
+| `googleFonts` | `true` | Noto Sans JP / Noto Sans Mono を Google Fonts から読み込む。`false` で OS のフォントを使用 |
+| `editURL` | なし | 編集リンクの URL。`{path}` が `content/` からのファイルパスに置き換わります |
+| `showDadsCredit` | `true` | フッターに非公式テーマである旨と出典を表示する |
+| `logo` | なし | ヘッダーに表示するロゴ画像のパス |
+| `favicon` | なし | ファビコンのパス（既定はテーマのアイコン） |
+| `ogImage` | なし | SNS 共有用の既定画像 |
+| `ogLocale` | `ja_JP` | `og:locale` の値 |
 
-ページの front matter: `toc`, `searchExclude`, `image`, `description`。
+`editURL` の例:
 
-### ショートコード
+```toml
+[params]
+  editURL = "https://github.com/ユーザー名/my-site/edit/main/content/{path}"
+```
 
-| 名前 | 例 |
-| --- | --- |
-| `callout` | `{{</* callout type="warning" title="注意" */>}}本文{{</* /callout */>}}`（info / success / warning / error） |
-| `details` | `{{</* details summary="質問" */>}}回答{{</* /details */>}}` |
-| `button` | `{{</* button href="/wiki/" variant="secondary" */>}}ラベル{{</* /button */>}}` |
-| `steps` | `{{</* steps */>}}` 内に番号付きリスト |
+フッターのリンクは `menus.footer` で追加できます。著作権表示は `copyright` で変更できます。
 
-GitHub 形式のアラート（`> [!NOTE]` など）もコールアウトとして表示されます。
+## カスタマイズ
 
-### カスタマイズ
+### 色を変える
 
-サイト側に `assets/css/custom.css` を置くとテーマ CSS の後に読み込まれます。
+サイト側に `assets/css/custom.css` を作ると、テーマの CSS の後に読み込まれます。
 
 ```css
 :root {
-  /* 塗り（白文字を載せて 4.5:1 以上）と文字色（白地に 4.5:1 以上） */
+  /* 主ボタンなどの塗り。白い文字を載せてコントラスト比 4.5:1 以上 */
   --lj-color-primary: #2f6b4a;
   --lj-color-primary-hover: #255a3d;
+  /* 本文リンクなどの文字色。白い背景に対して 4.5:1 以上 */
   --lj-color-primary-text: #2f6b4a;
 }
 ```
 
-`<head>` への追記は `layouts/_partials/head-custom.html` で行えます。
+主な変数:
+
+| 変数 | 用途 |
+| --- | --- |
+| `--lj-color-primary` / `-hover` | 主ボタン・現在地の線などの塗り |
+| `--lj-color-primary-text` | 本文リンク・目次の現在位置の文字色 |
+| `--lj-color-text` / `--lj-color-text-muted` | 本文・補足の文字色 |
+| `--lj-color-border` / `--lj-color-border-strong` | 区切り線・入力欄などの枠線 |
+| `--lj-focus-outline` / `--lj-focus-ring` | フォーカス表示 |
+| `--lj-measure` | 本文 1 行の最大幅（既定 `48em`） |
+| `--lj-container` / `--lj-container-wide` | ページ全体の最大幅（Wiki は wide） |
+
+> [!WARNING]
+> 色を変えるときは、コントラスト比（文字は 4.5:1 以上、枠線やフォーカス表示は 3:1 以上）を保ってください。
+
+### `<head>` に追記する
+
+サイト側に `layouts/_partials/head-custom.html` を作ると、`<head>` の末尾に挿入されます（アクセス解析のタグなど）。
+
+### テンプレートを上書きする
+
+テーマの `layouts/` と同じパスにファイルを置くと、サイト側のファイルが優先されます。
+
+## コンテンツを書く人へ（アクセシビリティ）
+
+テーマだけではアクセシビリティは完成しません。記事を書くときは次の点に気をつけてください。
+
+- 画像には内容がわかる代替テキストを書く: `![会議室の配置図](room.png)`。装飾だけの画像は空にする
+- 見出しは順番に使う（`##` の次に `####` を使わない）。ページのタイトルが `h1` になるので、本文は `##` から始める
+- リンクテキストは行き先がわかる言葉にする（「こちら」を避ける）
+- 色だけで情報を伝えない
+- 表には見出し行を付ける
+
+## GitHub Pages で公開する
+
+リポジトリの **Settings > Pages > Build and deployment > Source** を「GitHub Actions」にして、次のワークフローを `.github/workflows/pages.yml` として追加します。
+
+```yaml
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          submodules: recursive   # テーマのサブモジュールを取得
+      - uses: aquaproj/aqua-installer@v4.2.1   # aqua.yaml の Hugo を使う
+        with:
+          aqua_version: v2.66.7
+      - id: pages
+        uses: actions/configure-pages@v6.0.0
+      - run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        env:
+          HUGO_ENVIRONMENT: production
+      - uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: ./public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5.0.1
+```
+
+aqua を使わない場合は、`aqua-installer` の代わりに Hugo をインストールするステップに置き換えてください。サイトが `https://ユーザー名.github.io/リポジトリ名/` のようなサブパスで公開されても、テーマのリンクは自動で調整されます。
+
+## テーマを更新する
+
+```sh
+git submodule update --remote themes/hugo-lucid-jp
+git add themes/hugo-lucid-jp
+git commit -m "Update Lucid JP"
+```
 
 ## 開発
 
+このリポジトリの `exampleSite/` がデモサイトです（公開先: https://takahisa.github.io/hugo-theme-lucid-jp/ ）。
+
 ```sh
-aqua i -l
+aqua i -l          # aqua.yaml で固定した Hugo をインストール
 cd exampleSite
 hugo server
 ```
 
+`main` ブランチに push すると、`.github/workflows/pages.yml` が exampleSite をビルドして GitHub Pages に公開します。
+
+テーマは素の CSS / JavaScript だけで作られています。npm などのビルドツールは使いません。
+
 ## ライセンス
 
-- テーマ: [MIT](LICENSE)
-- 同梱している `assets/css/dads-tokens.css`（@digital-go-jp/design-tokens, MIT, © デジタル庁）、`assets/css/radix-colors.css`（@radix-ui/colors, MIT, © Radix）ほか第三者のライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
+- テーマ: [MIT License](LICENSE)
+- 同梱している第三者のファイル（いずれも MIT License）
+  - `assets/css/dads-tokens.css` — [@digital-go-jp/design-tokens](https://github.com/digital-go-jp/design-tokens)（© デジタル庁）。文字サイズ・行間などの値に使用
+  - `assets/css/radix-colors.css` — [@radix-ui/colors](https://github.com/radix-ui/colors)（© Radix）。配色に使用
+
+  詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を参照してください。
 - デジタル庁のロゴ・府章は含まれていません。使用しないでください。
+
+出典：デジタル庁デザインシステムウェブサイト https://design.digital.go.jp/dads/ をもとに hugo-lucid-jp contributors 作成

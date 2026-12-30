@@ -9,13 +9,18 @@ summaryLength = 70
 enableGitInfo = false
 copyright = "© 2026 Lucid JP サンプルサイト"
 
+# 日本語の文中で改行したときに余計な空白が入らないようにする
+[markup.goldmark.extensions.cjk]
+  enable = true
+  eastAsianLineBreaks = true
+
 [pagination]
   pagerSize = 5
 
 [params]
   description = "デジタル庁デザインシステムのアクセシビリティとタイポグラフィの考え方をもとにした、シンプルな日本語 Hugo テーマ。"
   mainSections = ["posts"]
-  # editURL = "https://github.com/OWNER/REPO/edit/main/exampleSite/content/{path}"
+  editURL = "https://github.com/takahisa/hugo-theme-lucid-jp/edit/main/exampleSite/content/{path}"
 
 [taxonomies]
   tag = "tags"

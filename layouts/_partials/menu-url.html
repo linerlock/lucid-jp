@@ -1,0 +1,7 @@
+{{- /* メニュー項目の URL。pageRef はそのまま、url で書いた相対パスは baseURL のサブパス
+     （例: GitHub Pages の /リポジトリ名/）を補って返す。使い方: partial "menu-url.html" . */ -}}
+{{- $u := .URL }}
+{{- if and (not .Page) (not (strings.Contains $u "://")) (not (hasPrefix $u "#")) }}
+  {{- $u = strings.TrimPrefix "/" $u | relURL }}
+{{- end }}
+{{- return $u }}

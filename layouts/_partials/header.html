@@ -13,10 +13,11 @@
       <ul class="site-nav__list">
         {{- $current := . }}
         {{- range site.Menus.main }}
+        {{- $url := partial "menu-url.html" . }}
         {{- $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
         {{- if and (not $active) .Page }}{{ $active = or (eq $current .Page) ($current.IsDescendant .Page) }}{{ end }}
         <li class="site-nav__item">
-          <a class="site-nav__link" href="{{ .URL }}"{{ if $active }} aria-current="{{ cond (eq $current.RelPermalink .URL) "page" "true" }}"{{ end }}>{{ .Name }}</a>
+          <a class="site-nav__link" href="{{ $url }}"{{ if $active }} aria-current="{{ cond (eq $current.RelPermalink $url) "page" "true" }}"{{ end }}>{{ .Name }}</a>
         </li>
         {{- end }}
       </ul>
