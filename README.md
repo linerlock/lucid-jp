@@ -292,41 +292,48 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive   # テーマのサブモジュールを取得
-      - uses: aquaproj/aqua-installer@v4.2.1   # aqua.yaml の Hugo を使う
+          persist-credentials: false
+      - uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
         with:
-          aqua_version: v2.66.7
+          aqua_version: v2.66.7   # aqua.yaml で固定した Hugo を使う
       - id: pages
-        uses: actions/configure-pages@v6.0.0
-      - run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - run: hugo --gc --minify --baseURL "$BASE_URL/"
         env:
           HUGO_ENVIRONMENT: production
-      - uses: actions/upload-pages-artifact@v5.0.1
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ./public
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5.0.1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 ```
+
+アクションはタグではなくコミット SHA で固定しています（タグの付け替えによる改ざんを防ぐため）。更新するときは [pinact](https://github.com/suzuki-shunsuke/pinact) などのツールを使うと便利です。
 
 aqua を使わない場合は、`aqua-installer` の代わりに Hugo をインストールするステップに置き換えてください。サイトが `https://ユーザー名.github.io/リポジトリ名/` のようなサブパスで公開されても、テーマのリンクは自動で調整されます。
 
@@ -349,6 +356,15 @@ hugo server
 ```
 
 `main` ブランチに push すると、`.github/workflows/pages.yml` が exampleSite をビルドして GitHub Pages に公開します。
+
+ワークフローの検査とアクションの更新（ツールは `aqua.yaml` で固定しています）:
+
+```sh
+aqua exec -- actionlint                      # 構文チェック
+aqua exec -- zizmor .github/workflows        # セキュリティ検査
+aqua exec -- pinact run -u                   # アクションを最新版の SHA に更新
+aqua update-checksum                         # aqua.yaml を変えたらチェックサムを更新
+```
 
 テーマは素の CSS / JavaScript だけで作られています。npm などのビルドツールは使いません。
 

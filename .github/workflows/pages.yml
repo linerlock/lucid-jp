@@ -1,5 +1,11 @@
 # exampleSite をビルドして GitHub Pages に公開する
 # 事前設定: リポジトリの Settings > Pages > Build and deployment > Source を「GitHub Actions」にする
+#
+# セキュリティ方針
+# - アクションはコミット SHA で固定（コメントにバージョン）。更新は `aqua exec -- pinact run -u` で行う
+# - 権限は既定でなし。ジョブごとに必要最小限だけ付与する
+# - Hugo などのツールは aqua.yaml で固定し、aqua-checksums.json のチェックサムで検証する
+# - 検査: `aqua exec -- actionlint` / `aqua exec -- zizmor .github/workflows`
 name: Deploy exampleSite to GitHub Pages
 
 on:
@@ -7,10 +13,7 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: pages
@@ -23,20 +26,27 @@ defaults:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read # リポジトリのチェックアウト
+      pages: read # configure-pages が Pages の設定を読む
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # Hugo は aqua.yaml で固定したバージョンを使う（Node.js は不要）
-      - uses: aquaproj/aqua-installer@v4.2.1
+      - uses: aquaproj/aqua-installer@966f80266c2191b1b85ff936343ebb7b6d5b9ac1 # v4.2.1
         with:
           aqua_version: v2.66.7
 
       - id: pages
-        uses: actions/configure-pages@v6.0.0
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       - name: Build exampleSite
         env:
           HUGO_ENVIRONMENT: production
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           # リポジトリ名に依らずテーマとして参照できるよう、作業ディレクトリへのリンクを作る
           mkdir -p "$RUNNER_TEMP/themes"
@@ -45,19 +55,23 @@ jobs:
           hugo --gc --minify \
             --source exampleSite \
             --themesDir "$RUNNER_TEMP/themes" \
-            --baseURL "${{ steps.pages.outputs.base_url }}/" \
+            --baseURL "$BASE_URL/" \
             --destination "$RUNNER_TEMP/public"
 
-      - uses: actions/upload-pages-artifact@v5.0.1
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/public
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write # Pages へのデプロイ
+      id-token: write # デプロイ元の検証（OIDC）
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5.0.1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
