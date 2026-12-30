@@ -27,7 +27,7 @@ weight: 10
 Git サブモジュールとして追加します。
 
 ```sh
-git submodule add https://github.com/takahisa/hugo-theme-lucid-jp.git themes/hugo-lucid-jp
+git submodule add https://github.com/linerlock/lucid-jp.git themes/hugo-lucid-jp
 ```
 
 `hugo.toml` にテーマを指定します。

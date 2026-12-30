@@ -20,7 +20,7 @@ copyright = "© 2026 Lucid JP サンプルサイト"
 [params]
   description = "デジタル庁デザインシステムのアクセシビリティとタイポグラフィの考え方をもとにした、シンプルな日本語 Hugo テーマ。"
   mainSections = ["posts"]
-  editURL = "https://github.com/takahisa/hugo-theme-lucid-jp/edit/main/exampleSite/content/{path}"
+  editURL = "https://github.com/linerlock/lucid-jp/edit/main/exampleSite/content/{path}"
 
 [taxonomies]
   tag = "tags"
@@ -56,7 +56,7 @@ copyright = "© 2026 Lucid JP サンプルサイト"
     weight = 40
   [[menus.main]]
     name = "GitHub"
-    url = "https://github.com/takahisa/hugo-theme-lucid-jp"
+    url = "https://github.com/linerlock/lucid-jp"
     weight = 50
     [menus.main.params]
       icon = "github"

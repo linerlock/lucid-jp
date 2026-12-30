@@ -4,8 +4,8 @@
 
 [デジタル庁デザインシステム（DADS）](https://design.digital.go.jp/dads/)が定めるアクセシビリティ要件とタイポグラフィを尊重して作られています。
 
-- デモ: https://takahisa.github.io/hugo-theme-lucid-jp/
-- リポジトリ: https://github.com/takahisa/hugo-theme-lucid-jp
+- デモ: https://linerlock.github.io/lucid-jp/
+- リポジトリ: https://github.com/linerlock/lucid-jp
 - 必要なもの: Hugo 0.146.0 以上（標準版で可）。**Node.js は不要です**
 
 > [!NOTE]
@@ -47,7 +47,7 @@ aqua i -l
 hugo new site my-site
 cd my-site
 git init
-git submodule add https://github.com/takahisa/hugo-theme-lucid-jp.git themes/hugo-lucid-jp
+git submodule add https://github.com/linerlock/lucid-jp.git themes/hugo-lucid-jp
 ```
 
 ### 3. `hugo.toml` を設定する
@@ -367,7 +367,7 @@ git commit -m "Update Lucid JP"
 
 ## 開発
 
-このリポジトリの `exampleSite/` がデモサイトです（公開先: https://takahisa.github.io/hugo-theme-lucid-jp/ ）。
+このリポジトリの `exampleSite/` がデモサイトです（公開先: https://linerlock.github.io/lucid-jp/ ）。
 
 ```sh
 aqua i -l          # aqua.yaml で固定した Hugo をインストール
@@ -376,6 +376,8 @@ hugo server
 ```
 
 `main` ブランチに push すると、`.github/workflows/pages.yml` が exampleSite をビルドして GitHub Pages に公開します。
+
+GitHub Actions のアクションは、Dependabot（`.github/dependabot.yml`）が週に 1 回更新の PR を作ります。公開から 7 日未満のリリースは取り込みません。`aqua.yaml` のツール（Hugo など）は Dependabot の対象外なので、手動で更新してください。
 
 ワークフローの検査とアクションの更新（ツールは `aqua.yaml` で固定しています）:
 

@@ -1,0 +1,22 @@
+# Dependabot: GitHub Actions のバージョン更新
+# - ワークフローのアクションはコミット SHA で固定している。Dependabot は SHA と
+#   バージョンコメント（# vX.Y.Z）をあわせて更新する
+# - aqua.yaml（Hugo などのツール）は Dependabot の対象外。手動で更新し、
+#   `aqua update-checksum` でチェックサムも更新する
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Tokyo
+    # 公開直後のリリースはすぐに取り込まない（改ざんされたリリースへの対策）
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+    open-pull-requests-limit: 5

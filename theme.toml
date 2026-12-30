@@ -1,8 +1,8 @@
 name = "Lucid JP"
 license = "MIT"
-licenselink = "https://github.com/takahisa/hugo-theme-lucid-jp/blob/main/LICENSE"
-homepage = "https://github.com/takahisa/hugo-theme-lucid-jp"
-demosite = "https://takahisa.github.io/hugo-theme-lucid-jp/"
+licenselink = "https://github.com/linerlock/lucid-jp/blob/main/LICENSE"
+homepage = "https://github.com/linerlock/lucid-jp"
+demosite = "https://linerlock.github.io/lucid-jp/"
 description = "デジタル庁デザインシステム（DADS）をベースにした、日本語サイト向けの非公式 Hugo テーマ。ブログ・Wiki 用途向け。"
 tags = ["blog", "documentation", "wiki", "japanese", "accessible", "minimal", "light"]
 features = ["blog", "wiki", "search", "toc", "breadcrumbs", "i18n"]
