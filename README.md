@@ -13,11 +13,7 @@
 
 ## スクリーンショット
 
-![Wiki のページ。左にページのツリー、中央に本文とコールアウト、右に目次が並ぶ 3 段組みのレイアウト](docs/screenshots/wiki.png)
-
-| ホーム | ブログ記事 | スマートフォン |
-| --- | --- | --- |
-| ![ホーム。サイト名と説明、ボタン、最新記事の一覧](docs/screenshots/home.png) | ![ブログ記事。日付・読了時間・タグ、見出しと表、右に目次](docs/screenshots/post.png) | ![スマートフォン表示の Wiki ページ。メニューボタン、パンくずリスト、目次、本文](docs/screenshots/mobile.png) |
+![ホーム。上部にナビゲーションと検索窓、サイト名と説明、ボタン、最新記事の一覧](docs/screenshots/home.png)
 
 ## 特徴
 
@@ -238,6 +234,22 @@ searchExclude: true
 [params]
   editURL = "https://github.com/ユーザー名/my-site/edit/main/content/{path}"
 ```
+
+### ナビゲーションにアイコン付きのリンクを置く（GitHub など）
+
+メニュー項目の `params` で `icon` を指定すると、アイコン付きで表示されます。`iconOnly = true` にすると、PC 幅ではアイコンだけを表示します（名前はスクリーンリーダー向けに残り、スマートフォンのメニューでは名前も表示されます）。
+
+```toml
+[[menus.main]]
+  name = "GitHub"
+  url = "https://github.com/ユーザー名/リポジトリ名"
+  weight = 50
+  [menus.main.params]
+    icon = "github"
+    iconOnly = true
+```
+
+使えるアイコン: `github`、`rss`、`link`、`external`、`doc`、`folder`、`tag`、`edit`、`search` など（`layouts/_partials/icon.html` を参照）。
 
 フッターのリンクは `menus.footer` で追加できます。著作権表示は `copyright` で変更できます。
 

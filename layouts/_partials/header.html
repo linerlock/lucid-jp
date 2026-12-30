@@ -16,8 +16,17 @@
         {{- $url := partial "menu-url.html" . }}
         {{- $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
         {{- if and (not $active) .Page }}{{ $active = or (eq $current .Page) ($current.IsDescendant .Page) }}{{ end }}
+        {{- /* メニュー項目の params: icon（アイコン名。例: "github"）、iconOnly（PC 幅ではアイコンのみ表示） */ -}}
+        {{- $icon := .Params.icon }}
+        {{- $iconOnly := and $icon .Params.iconOnly }}
         <li class="site-nav__item">
-          <a class="site-nav__link" href="{{ $url }}"{{ if $active }} aria-current="{{ cond (eq $current.RelPermalink $url) "page" "true" }}"{{ end }}>{{ .Name }}</a>
+          <a class="site-nav__link{{ if $icon }} site-nav__link--icon{{ end }}{{ if $iconOnly }} site-nav__link--icon-only{{ end }}" href="{{ $url }}"
+            {{- if $active }} aria-current="{{ cond (eq $current.RelPermalink $url) "page" "true" }}"{{ end }}
+            {{- if strings.Contains $url "://" }} rel="noopener"{{ end }}
+            {{- with .Title }} title="{{ . }}"{{ end }}>
+            {{- with $icon }}{{ partial "icon.html" . }}{{ end -}}
+            <span class="site-nav__label">{{ .Name }}</span>
+          </a>
         </li>
         {{- end }}
       </ul>
