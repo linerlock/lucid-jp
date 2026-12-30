@@ -1,0 +1,6 @@
+{{- /* 使い方: {{< button href="/docs/" variant="primary" >}}はじめる{{< /button >}}
+variant: primary | secondary | tertiary */ -}}
+{{- $href := .Get "href" }}
+{{- with site.GetPage $href }}{{ $href = .RelPermalink }}{{ end -}}
+<a class="button button--{{ .Get "variant" | default "primary" }}" href="{{ $href }}">{{ .Inner | .Page.RenderString }}</a>
+{{- /**/ -}}

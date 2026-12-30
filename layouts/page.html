@@ -1,0 +1,43 @@
+{{ define "bodyClass" }}page-single{{ end }}
+{{ define "main" }}
+<div class="container">
+  {{ partial "breadcrumbs.html" . }}
+  <div class="layout-article{{ if .Fragments.Headings }} layout-article--with-toc{{ end }}">
+    <article class="article">
+      <header class="article__header">
+        <h1 class="article__title">{{ .Title }}</h1>
+        {{- if in site.Params.mainSections .Section }}
+        {{ partial "post-meta.html" . }}
+        {{ partial "terms.html" (dict "page" . "taxonomy" "categories") }}
+        {{- end }}
+      </header>
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      <footer class="article__footer">
+        {{ partial "terms.html" (dict "page" . "taxonomy" "tags") }}
+        {{ partial "edit-link.html" . }}
+        {{- if in site.Params.mainSections .Section }}
+        <nav class="post-nav" aria-label="{{ i18n "pagination" }}">
+          {{- with .PrevInSection }}
+          <a class="post-nav__link post-nav__link--prev" href="{{ .RelPermalink }}" rel="prev"><span class="post-nav__label">{{ partial "icon.html" "chevron-left" }}{{ i18n "prevPost" }}</span><span class="post-nav__title">{{ .LinkTitle }}</span></a>
+          {{- end }}
+          {{- with .NextInSection }}
+          <a class="post-nav__link post-nav__link--next" href="{{ .RelPermalink }}" rel="next"><span class="post-nav__label">{{ i18n "nextPost" }}{{ partial "icon.html" "chevron-right" }}</span><span class="post-nav__title">{{ .LinkTitle }}</span></a>
+          {{- end }}
+        </nav>
+        {{- with site.RegularPages.Related . | first 3 }}
+        <section class="related" aria-labelledby="related-heading">
+          <h2 id="related-heading" class="section-heading">{{ i18n "relatedPosts" }}</h2>
+          <div class="post-list">{{ range . }}{{ partial "post-card.html" . }}{{ end }}</div>
+        </section>
+        {{- end }}
+        {{- end }}
+      </footer>
+    </article>
+    {{- if .Fragments.Headings }}
+    <aside class="layout-article__aside">{{ partial "toc.html" . }}</aside>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,11 @@
+{{- $enabled := .Params.toc | default site.Params.toc }}
+{{- if and $enabled (ne .Params.toc false) (gt (len .Fragments.Headings) 0) }}
+{{- with .TableOfContents }}
+{{- if ne (. | plainify | strings.TrimSpace) "" }}
+<nav class="toc" aria-labelledby="toc-heading">
+  <h2 id="toc-heading" class="toc__heading">{{ i18n "toc" }}</h2>
+  {{ . }}
+</nav>
+{{- end }}
+{{- end }}
+{{- end }}

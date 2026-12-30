@@ -1,0 +1,14 @@
+{{ define "bodyClass" }}page-taxonomy{{ end }}
+{{ define "main" }}
+<div class="container">
+  {{ partial "breadcrumbs.html" . }}
+  <header class="list-header">
+    <h1 class="list-header__title">{{ .Title }}</h1>
+  </header>
+  <ul class="chip-list chip-list--lg">
+    {{- range .Data.Terms.ByCount }}
+    <li><a class="chip" href="{{ .Page.RelPermalink }}">{{ partial "icon.html" "tag" }}{{ .Page.LinkTitle }}<span class="chip__count">{{ .Count }}</span></a></li>
+    {{- end }}
+  </ul>
+</div>
+{{ end }}

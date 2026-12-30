@@ -1,0 +1,9 @@
+name = "Lucid JP"
+license = "MIT"
+description = "デジタル庁デザインシステム（DADS）をベースにした、日本語サイト向けの非公式 Hugo テーマ。ブログ・Wiki 用途向け。"
+tags = ["blog", "documentation", "wiki", "japanese", "accessible", "minimal", "light"]
+features = ["blog", "wiki", "search", "toc", "breadcrumbs", "i18n"]
+min_version = "0.146.0"
+
+[author]
+  name = "hugo-lucid-jp contributors"

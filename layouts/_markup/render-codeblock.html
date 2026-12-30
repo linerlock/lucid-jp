@@ -1,0 +1,3 @@
+{{- /* テーマ同梱の chroma.css を使うため、サイト設定に依らずクラス出力でハイライトする */ -}}
+{{- $opts := merge .Options (dict "noClasses" false) }}
+{{- transform.Highlight (strings.TrimSuffix "\n" .Inner) .Type $opts }}

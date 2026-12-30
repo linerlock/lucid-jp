@@ -1,0 +1,14 @@
+<ul class="post-meta">
+  {{- if not .Date.IsZero }}
+  <li class="post-meta__item">{{ partial "icon.html" "calendar" }}<span class="visually-hidden">{{ i18n "publishedOn" }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></li>
+  {{- end }}
+  {{- if and (not .Lastmod.IsZero) (gt (.Lastmod.Sub .Date).Hours 24.0) }}
+  <li class="post-meta__item">{{ partial "icon.html" "update" }}{{ i18n "updatedOn" }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time></li>
+  {{- end }}
+  {{- if and .IsPage (gt .ReadingTime 0) }}
+  <li class="post-meta__item">{{ partial "icon.html" "clock" }}{{ i18n "readingTime" .ReadingTime }}</li>
+  {{- end }}
+  {{- if .Draft }}
+  <li class="post-meta__item"><span class="chip chip--warning">{{ i18n "draft" }}</span></li>
+  {{- end }}
+</ul>

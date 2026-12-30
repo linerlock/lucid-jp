@@ -1,0 +1,7 @@
+{{- $root := .FirstSection }}
+<nav class="wiki-nav" aria-label="{{ $root.LinkTitle }}">
+  <p class="wiki-nav__root">
+    <a href="{{ $root.RelPermalink }}"{{ if eq . $root }} aria-current="page"{{ end }}>{{ partial "icon.html" "folder" }}{{ $root.LinkTitle }}</a>
+  </p>
+  {{ partial "wiki-nav.html" (dict "section" $root "current" .) }}
+</nav>

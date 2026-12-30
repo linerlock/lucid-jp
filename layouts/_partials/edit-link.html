@@ -1,0 +1,5 @@
+{{- with site.Params.editURL }}
+{{- with $.File }}
+<a class="edit-link" href="{{ replace site.Params.editURL "{path}" .Path }}">{{ partial "icon.html" "edit" }}{{ i18n "editPage" }}</a>
+{{- end }}
+{{- end }}

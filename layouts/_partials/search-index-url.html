@@ -1,0 +1,5 @@
+{{- /* 検索インデックスをビルド時に生成して URL を返す（outputs の設定は不要）。
+     使い方: partialCached "search-index-url.html" . */ -}}
+{{- $index := partial "search-index.json" . | resources.FromString "search/index.json" }}
+{{- if hugo.IsProduction }}{{ $index = $index | minify | fingerprint }}{{ end }}
+{{- return $index.RelPermalink }}

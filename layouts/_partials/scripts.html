@@ -1,0 +1,15 @@
+{{- /* 全ページ共通: main.js（+ 検索ページがあれば検索の共通処理と検索候補） */ -}}
+{{- $files := slice (resources.Get "js/main.js") }}
+{{- $hasSearch := site.GetPage "/search" }}
+{{- if $hasSearch }}
+  {{- $files = $files | append (resources.Get "js/search-core.js") }}
+  {{- if site.Params.searchSuggestions | default true }}{{ $files = $files | append (resources.Get "js/autocomplete.js") }}{{ end }}
+{{- end }}
+{{- $js := $files | resources.Concat "js/bundle.js" }}
+{{- if hugo.IsProduction }}{{ $js = $js | minify | fingerprint }}{{ end }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{- if eq .Layout "search" }}
+{{- $search := resources.Get "js/search.js" }}
+{{- if hugo.IsProduction }}{{ $search = $search | minify | fingerprint }}{{ end }}
+<script src="{{ $search.RelPermalink }}" defer></script>
+{{- end }}

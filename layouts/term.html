@@ -1,0 +1,14 @@
+{{ define "bodyClass" }}page-term{{ end }}
+{{ define "main" }}
+<div class="container">
+  {{ partial "breadcrumbs.html" . }}
+  <header class="list-header">
+    <h1 class="list-header__title">{{ i18n "pagesTagged" . }}</h1>
+  </header>
+  {{- $pag := .Paginate .Pages }}
+  <div class="post-list">
+    {{- range $pag.Pages }}{{ partial "post-card.html" . }}{{ end }}
+  </div>
+  {{ partial "pagination.html" $pag }}
+</div>
+{{ end }}

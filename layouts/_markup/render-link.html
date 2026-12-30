@@ -1,0 +1,12 @@
+{{- $u := urls.Parse .Destination }}
+{{- $href := .Destination }}
+{{- $external := and $u.IsAbs (ne $u.Host (urls.Parse site.BaseURL).Host) }}
+{{- if and (not $u.IsAbs) (not (hasPrefix .Destination "#")) $u.Path }}
+  {{- with or (page.GetPage $u.Path) ($.PageInner.GetPage $u.Path) }}
+    {{- $href = .RelPermalink }}
+    {{- with $u.RawQuery }}{{ $href = printf "%s?%s" $href . }}{{ end }}
+    {{- with $u.Fragment }}{{ $href = printf "%s#%s" $href . }}{{ end }}
+  {{- end }}
+{{- end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} class="link--external" rel="noopener"{{ end }}>{{ .Text }}{{ if $external }}{{ partial "icon.html" "external" }}{{ end }}</a>
+{{- /**/ -}}

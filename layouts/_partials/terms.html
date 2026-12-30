@@ -1,0 +1,9 @@
+{{- /* 使い方: partial "terms.html" (dict "page" . "taxonomy" "tags") */ -}}
+{{- $page := .page }}
+{{- with $page.GetTerms .taxonomy }}
+<ul class="chip-list" aria-label="{{ i18n $.taxonomy }}">
+  {{- range . }}
+  <li><a class="chip" href="{{ .RelPermalink }}">{{ partial "icon.html" "tag" }}{{ .LinkTitle }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

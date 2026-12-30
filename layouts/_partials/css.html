@@ -1,0 +1,13 @@
+{{- /* 同梱トークン（MIT 表記を保持するため minify しない）+ テーマ CSS
+     dads-tokens.css: タイポグラフィ（文字サイズ・行間・ウェイト・角丸）
+     radix-colors.css: 色 */ -}}
+{{- $tokens := slice (resources.Get "css/dads-tokens.css") (resources.Get "css/radix-colors.css") | resources.Concat "css/tokens.css" }}
+{{- $main := slice (resources.Get "css/main.css") (resources.Get "css/chroma.css") }}
+{{- with resources.Get "css/custom.css" }}{{ $main = $main | append . }}{{ end }}
+{{- $theme := $main | resources.Concat "css/theme.css" }}
+{{- if hugo.IsProduction }}
+  {{- $tokens = $tokens | fingerprint }}
+  {{- $theme = $theme | minify | fingerprint }}
+{{- end }}
+<link rel="stylesheet" href="{{ $tokens.RelPermalink }}"{{ with $tokens.Data.Integrity }} integrity="{{ . }}"{{ end }}>
+<link rel="stylesheet" href="{{ $theme.RelPermalink }}"{{ with $theme.Data.Integrity }} integrity="{{ . }}"{{ end }}>

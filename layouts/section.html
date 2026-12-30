@@ -1,0 +1,15 @@
+{{ define "bodyClass" }}page-list{{ end }}
+{{ define "main" }}
+<div class="container">
+  {{ partial "breadcrumbs.html" . }}
+  <header class="list-header">
+    <h1 class="list-header__title">{{ .Title }}</h1>
+    {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  </header>
+  {{- $pag := .Paginate .Pages.ByDate.Reverse }}
+  <div class="post-list">
+    {{- range $pag.Pages }}{{ partial "post-card.html" . }}{{ end }}
+  </div>
+  {{ partial "pagination.html" $pag }}
+</div>
+{{ end }}

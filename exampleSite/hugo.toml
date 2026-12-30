@@ -1,0 +1,59 @@
+baseURL = "https://example.com/"
+defaultContentLanguage = "ja"
+title = "Lucid JP"
+theme = "hugo-lucid-jp"
+themesDir = "../.."
+# 日本語の文字数を正しく数える（要約・読了時間）
+hasCJKLanguage = true
+summaryLength = 70
+enableGitInfo = false
+copyright = "© 2026 Lucid JP サンプルサイト"
+
+[pagination]
+  pagerSize = 5
+
+[params]
+  description = "デジタル庁デザインシステムのアクセシビリティとタイポグラフィの考え方をもとにした、シンプルな日本語 Hugo テーマ。"
+  mainSections = ["posts"]
+  # editURL = "https://github.com/OWNER/REPO/edit/main/exampleSite/content/{path}"
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[related]
+  includeNewer = true
+  threshold = 50
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 50
+
+[menus]
+  [[menus.main]]
+    name = "ブログ"
+    pageRef = "/posts"
+    weight = 10
+  [[menus.main]]
+    name = "Wiki"
+    pageRef = "/wiki"
+    weight = 20
+  [[menus.main]]
+    name = "タグ"
+    pageRef = "/tags"
+    weight = 30
+  [[menus.main]]
+    name = "このサイトについて"
+    pageRef = "/about"
+    weight = 40
+  [[menus.footer]]
+    name = "このサイトについて"
+    pageRef = "/about"
+    weight = 10
+  [[menus.footer]]
+    name = "RSS"
+    url = "/index.xml"
+    weight = 20

@@ -1,0 +1,51 @@
+{{ define "bodyClass" }}page-wiki{{ end }}
+{{ define "main" }}
+<div class="container layout-wiki">
+  <aside class="layout-wiki__sidebar">{{ partial "wiki-sidebar.html" . }}</aside>
+  <div class="layout-wiki__main">
+    {{ partial "breadcrumbs.html" . }}
+    <div class="layout-article{{ if .Fragments.Headings }} layout-article--with-toc{{ end }}">
+      <article class="article">
+        <header class="article__header">
+          <h1 class="article__title">{{ .Title }}</h1>
+          {{- if not .Lastmod.IsZero }}
+          <ul class="post-meta">
+            <li class="post-meta__item">{{ partial "icon.html" "update" }}{{ i18n "updatedOn" }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time></li>
+          </ul>
+          {{- end }}
+        </header>
+        <div class="prose">{{ .Content }}</div>
+        {{- if .IsSection }}
+        {{- with .Pages.ByWeight }}
+        <section aria-labelledby="section-pages">
+          <h2 id="section-pages" class="section-heading">{{ i18n "inThisSection" }}</h2>
+          <ul class="link-list">
+            {{- range . }}
+            <li><a href="{{ .RelPermalink }}">{{ partial "icon.html" (cond .IsSection "folder" "doc") }}{{ .LinkTitle }}</a>{{ with .Description }}<span class="link-list__desc">{{ . }}</span>{{ end }}</li>
+            {{- end }}
+          </ul>
+        </section>
+        {{- end }}
+        {{- end }}
+        <footer class="article__footer">
+          {{ partial "terms.html" (dict "page" . "taxonomy" "tags") }}
+          {{ partial "edit-link.html" . }}
+          {{- if .IsPage }}
+          <nav class="post-nav" aria-label="{{ i18n "pagination" }}">
+            {{- with .NextInSection }}
+            <a class="post-nav__link post-nav__link--prev" href="{{ .RelPermalink }}" rel="prev"><span class="post-nav__label">{{ partial "icon.html" "chevron-left" }}{{ i18n "prevPage" }}</span><span class="post-nav__title">{{ .LinkTitle }}</span></a>
+            {{- end }}
+            {{- with .PrevInSection }}
+            <a class="post-nav__link post-nav__link--next" href="{{ .RelPermalink }}" rel="next"><span class="post-nav__label">{{ i18n "nextPage" }}{{ partial "icon.html" "chevron-right" }}</span><span class="post-nav__title">{{ .LinkTitle }}</span></a>
+            {{- end }}
+          </nav>
+          {{- end }}
+        </footer>
+      </article>
+      {{- if .Fragments.Headings }}
+      <aside class="layout-article__aside">{{ partial "toc.html" . }}</aside>
+      {{- end }}
+    </div>
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,20 @@
+{{ define "bodyClass" }}page-search{{ end }}
+{{ define "main" }}
+<div class="container narrow">
+  {{ partial "breadcrumbs.html" . }}
+  <h1 class="article__title">{{ .Title }}</h1>
+  <form class="search-form" role="search" data-search-form>
+    <label class="visually-hidden" for="search-input">{{ i18n "search" }}</label>
+    <div class="search-form__row">
+      <input id="search-input" class="input" type="search" name="q" placeholder="{{ i18n "searchPlaceholder" }}" autocomplete="off">
+      <button class="button button--primary" type="submit">{{ partial "icon.html" "search" }}{{ i18n "search" }}</button>
+    </div>
+  </form>
+  <p class="search-status" role="status" aria-live="polite" data-search-status
+     data-index="{{ partialCached "search-index-url.html" . }}"
+     data-msg-none="{{ i18n "searchNoResults" }}"
+     data-msg-count="{{ i18n "searchResults" (dict "Count" "%d") }}"
+     data-msg-error="{{ i18n "searchUnavailable" }}"></p>
+  <ol class="search-results" data-search-results></ol>
+</div>
+{{ end }}

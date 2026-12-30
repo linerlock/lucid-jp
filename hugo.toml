@@ -1,0 +1,22 @@
+# テーマのデフォルト設定（サイト側の設定で上書きできます）
+
+[module.hugoVersion]
+  min = "0.146.0"
+
+[params]
+  # Google Fonts から Noto Sans JP / Noto Sans Mono を読み込むか
+  googleFonts = true
+  # フッターに DADS ベースであることの表記を出す（非公式表記・出典）
+  showDadsCredit = true
+  # 記事・Wiki ページに目次を表示（ページ側の toc: false で無効化）
+  toc = true
+  # ホームに表示する最新記事数
+  homeRecentPosts = 5
+  # ブログとして扱うセクション
+  mainSections = ["posts"]
+  # ヘッダーの検索窓に入力中の候補を表示する（検索ページ content/search.md が必要）
+  searchSuggestions = true
+  # Wiki ページの「このページを編集」リンク。{path} がファイルパスに置換されます
+  # editURL = "https://github.com/OWNER/REPO/edit/main/content/{path}"
+
+

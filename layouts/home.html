@@ -1,0 +1,51 @@
+{{ define "bodyClass" }}page-home{{ end }}
+{{ define "main" }}
+<section class="hero">
+  <div class="container">
+    <h1 class="hero__title">{{ site.Title }}</h1>
+    {{- with site.Params.description }}
+    <p class="hero__lead">{{ . }}</p>
+    {{- end }}
+    {{- with .Content }}
+    <div class="hero__content prose">{{ . }}</div>
+    {{- end }}
+  </div>
+</section>
+
+<div class="container home-grid">
+  {{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
+  {{- with first (site.Params.homeRecentPosts | default 5) $posts }}
+  <section class="home-section" aria-labelledby="recent-posts">
+    <h2 id="recent-posts" class="section-heading">{{ i18n "recentPosts" }}</h2>
+    <div class="post-list">
+      {{- range . }}{{ partial "post-card.html" . }}{{ end }}
+    </div>
+    {{- with site.GetPage (printf "/%s" (index site.Params.mainSections 0)) }}
+    <p class="home-section__more"><a class="button button--secondary" href="{{ .RelPermalink }}">{{ i18n "allPosts" }}{{ partial "icon.html" "chevron-right" }}</a></p>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- $wikis := where site.Sections "Type" "wiki" }}
+  {{- with $wikis }}
+  <section class="home-section" aria-labelledby="home-wiki">
+    <h2 id="home-wiki" class="section-heading">{{ i18n "wiki" }}</h2>
+    <ul class="card-grid">
+      {{- range . }}
+      {{- range .Sections.ByWeight }}
+      <li class="card">
+        <h3 class="card__title"><a href="{{ .RelPermalink }}">{{ partial "icon.html" "folder" }}{{ .LinkTitle }}</a></h3>
+        {{- with .Description }}<p class="card__body">{{ . }}</p>{{ end }}
+      </li>
+      {{- else }}
+      <li class="card">
+        <h3 class="card__title"><a href="{{ .RelPermalink }}">{{ partial "icon.html" "folder" }}{{ .LinkTitle }}</a></h3>
+        {{- with .Description }}<p class="card__body">{{ . }}</p>{{ end }}
+      </li>
+      {{- end }}
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

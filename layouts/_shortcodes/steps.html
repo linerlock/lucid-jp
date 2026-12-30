@@ -1,0 +1,4 @@
+{{- /* 使い方: {{< steps >}} 1. 手順… 2. 手順… {{< /steps >}}（中は番号付きリスト） */ -}}
+<div class="steps">
+{{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}
+</div>

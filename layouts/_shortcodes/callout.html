@@ -1,0 +1,10 @@
+{{- /* 使い方:
+{{< callout type="warning" title="ご注意" >}}
+本文（Markdown 可）
+{{< /callout >}}
+type: info | success | warning | error | note | tip | important | caution */ -}}
+{{- partial "callout.html" (dict
+  "type" (.Get "type")
+  "title" (.Get "title")
+  "content" (.Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block"))
+) -}}

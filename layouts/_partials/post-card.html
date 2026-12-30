@@ -1,0 +1,8 @@
+<article class="post-card">
+  <h3 class="post-card__title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+  {{ partial "post-meta.html" . }}
+  {{- with .Summary }}
+  <p class="post-card__summary">{{ . | plainify | truncate 140 }}</p>
+  {{- end }}
+  {{ partial "terms.html" (dict "page" . "taxonomy" "tags") }}
+</article>

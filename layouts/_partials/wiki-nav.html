@@ -1,0 +1,22 @@
+{{- /* Wiki のサイドバー。現在ページ $.current と セクション $.section を受け取り再帰的に描画 */ -}}
+{{- $current := .current }}
+<ul class="wiki-nav__list">
+  {{- range .section.Pages.ByWeight }}
+  {{- $isCurrent := eq . $current }}
+  {{- if .IsSection }}
+  {{- $open := or $isCurrent ($current.IsDescendant .) }}
+  <li class="wiki-nav__item wiki-nav__item--section">
+    <details{{ if $open }} open{{ end }}>
+      <summary class="wiki-nav__summary">
+        <a class="wiki-nav__link" href="{{ .RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+      </summary>
+      {{ partial "wiki-nav.html" (dict "section" . "current" $current) }}
+    </details>
+  </li>
+  {{- else }}
+  <li class="wiki-nav__item">
+    <a class="wiki-nav__link" href="{{ .RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+  </li>
+  {{- end }}
+  {{- end }}
+</ul>

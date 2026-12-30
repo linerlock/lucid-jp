@@ -1,0 +1,7 @@
+{{- /* 使い方: {{< details summary="詳しく見る" >}}本文{{< /details >}}  ※Hugo 組み込みの details を DADS 風アコーディオンで上書き */ -}}
+<details class="accordion"{{ if .Get "open" }} open{{ end }}>
+  <summary class="accordion__summary">{{ .Get "summary" | default "詳細" }}</summary>
+  <div class="accordion__body">
+    {{ .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}
+  </div>
+</details>

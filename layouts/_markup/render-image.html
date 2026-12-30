@@ -1,0 +1,11 @@
+{{- $src := .Destination }}
+{{- $u := urls.Parse .Destination }}
+{{- $img := "" }}
+{{- if not $u.IsAbs }}
+  {{- with or (.PageInner.Resources.Get $u.Path) (resources.Get $u.Path) }}{{ $img = . }}{{ $src = .RelPermalink }}{{ end }}
+{{- end }}
+{{- if .Title }}<figure class="figure">{{ end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy" decoding="async"
+  {{- with $img }}{{ if in (slice "image/jpeg" "image/png" "image/webp" "image/gif") .MediaType.Type }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ end }}>
+{{- with .Title }}<figcaption>{{ . }}</figcaption></figure>{{ end }}
+{{- /**/ -}}
