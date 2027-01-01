@@ -768,6 +768,8 @@ a.chip:hover { background: var(--lj-color-bg-hover); color: var(--lj-color-text)
 .article__header .chip-list { margin-top: 0.75rem; }
 .article__footer { margin-top: 3rem; display: grid; gap: 1.5rem; max-width: var(--lj-measure); }
 .article__footer:empty { display: none; }
+/* 本文の後に続くセクション（「このセクションのページ」など）。本文の h2 と同じ間隔を空ける */
+.prose:not(:empty) + .article__section { margin-top: 3.5rem; }
 .list-header { margin-bottom: 2rem; }
 .list-header .prose { margin-top: 1rem; }
 
