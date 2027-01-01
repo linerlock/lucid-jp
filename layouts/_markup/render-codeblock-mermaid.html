@@ -1,0 +1,11 @@
+{{- /* ```mermaid のコードブロックを図にする。
+     JavaScript が動かない環境では、図のソースがそのままコードブロックとして表示される。
+     caption 属性（```mermaid {caption="..."}）で図の説明を付けられる（図のアクセシブルな名前にもなる） */ -}}
+{{- .Page.Store.Set "hasMermaid" true }}
+<figure class="figure diagram" data-label="{{ i18n "diagram" }}" data-source-label="{{ i18n "diagramSource" }}">
+  <pre class="mermaid">{{ strings.TrimSuffix "\n" .Inner }}</pre>
+  {{- with .Attributes.caption }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>
+{{- /**/ -}}
