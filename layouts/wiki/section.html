@@ -17,7 +17,7 @@
         <div class="prose">{{ .Content }}</div>
         {{- if .IsSection }}
         {{- with .Pages.ByWeight }}
-        <section aria-labelledby="section-pages">
+        <section class="article__section" aria-labelledby="section-pages">
           <h2 id="section-pages" class="section-heading">{{ i18n "inThisSection" }}</h2>
           <ul class="link-list">
             {{- range . }}
