@@ -45,3 +45,5 @@ suggestionsCount = "{{ .Count }} 件の候補があります。上下の矢印�
 suggestionsNone = "一致するページはありません。Enter で検索できます。"
 suggestionsAll = "「{{ .Query }}」をすべての結果から探す"
 wikiNavToggle = "「{{ .Title }}」の下のページ"
+diagram = "図"
+diagramSource = "図の内容をテキストで見る"

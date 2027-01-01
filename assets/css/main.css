@@ -51,6 +51,21 @@
   --lj-color-error-bar: var(--red-9);
   --lj-color-highlight: var(--amber-4);         /* 検索語のハイライト */
 
+  /* 図（Mermaid の円グラフなど）の系列色。白い文字を載せて 4.5:1 以上、白地に対して 3:1 以上。
+     似た色相（indigo と blue）が隣り合わない順に並べ、7 色目からは同じ色相の濃い段階を使う */
+  --lj-chart-1: var(--indigo-9);                /* 5.2:1 */
+  --lj-chart-2: var(--amber-11);                /* 4.6:1 */
+  --lj-chart-3: var(--green-11);                /* 4.7:1 */
+  --lj-chart-4: var(--red-11);                  /* 5.2:1 */
+  --lj-chart-5: var(--blue-11);                 /* 4.8:1 */
+  --lj-chart-6: var(--slate-11);                /* 5.9:1 */
+  --lj-chart-7: var(--indigo-12);
+  --lj-chart-8: var(--amber-12);
+  --lj-chart-9: var(--green-12);
+  --lj-chart-10: var(--red-12);
+  --lj-chart-11: var(--blue-12);
+  --lj-chart-12: var(--slate-12);
+
   /* フォーカス（DADS の「濃い線 + 明るいリング」の二重表示を細身にし、リングをアクセント系の色にしたもの）
      濃い線は白地 17:1。淡い indigo のリングは主ボタン（indigo-9）の上でも縁として見える。WCAG 2.4.7 / 1.4.11 / 2.4.13 を満たす */
   --lj-focus-outline: 3px solid var(--slate-12);
@@ -463,6 +478,47 @@ mark { background: var(--lj-color-highlight); color: inherit; padding-inline: 0.
   color: var(--lj-color-text-muted);
   font-size: var(--font-size-14);
 }
+
+/* --- 図（Mermaid）------------------------------------------------------------
+   描画前（JavaScript が動かない環境を含む）はソースをコードブロックとして表示し、
+   描画後（data-processed）はコードブロックの見た目を外して図を中央に置く */
+.diagram { max-width: 100%; }
+.prose .diagram pre.mermaid { margin: 0; }
+.prose .diagram pre.mermaid[data-processed] {
+  padding: 1rem;
+  background: var(--lj-color-bg);
+  font-family: var(--lj-font-sans);
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+}
+.diagram pre.mermaid svg { margin-inline: auto; overflow: visible; }
+/* シーケンス図の棒人間（actor）: Mermaid 13 は足とラベルの間をほとんど空けないため、
+   字面の高い日本語の書体では重なる。ラベルを下げ、直下の生存線とは背景色の縁取りで分ける */
+.diagram text.actor-man {
+  transform: translateY(6px);
+  paint-order: stroke;
+  stroke: var(--lj-color-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+/* ガントチャート: 状態を色だけで伝えないよう、枠線の形でも区別する（完了は破線、重要は太線） */
+.diagram rect.task[class*=" active"] { stroke-width: 2px; }
+.diagram rect.task[class*=" done"] { stroke-dasharray: 6 4; }
+.diagram rect.task[class*=" crit"],
+.diagram rect.task[class*="Crit"] { stroke-width: 3px; }
+/* 目盛りの日付は Mermaid の固定値（10px・不透明度 0.8）では小さく薄いため、補足の文字と同じ 14px にする */
+.diagram .mermaid-gantt .tick { opacity: 1; }
+.diagram .mermaid-gantt .tick text { font-size: var(--font-size-14); }
+
+/* 図の内容をテキストで見る（mermaid-init.js が図の直後に挿入する） */
+.prose .diagram-source { margin-top: 0.5rem; border-block: 0; max-width: 100%; }
+.diagram-source > .accordion__summary {
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-400);
+  color: var(--lj-color-text-muted);
+}
+.diagram-source > .accordion__body { padding-inline: 0; }
 
 /* --- 表 -------------------------------------------------------------------- */
 .table-wrap { max-width: 100%; overflow-x: auto; }
@@ -946,6 +1002,14 @@ a.chip:hover { background: var(--lj-color-bg-hover); color: var(--lj-color-text)
 @media (forced-colors: active) {
   .button, .chip, .pagination__link, .callout, .card { border: 1px solid CanvasText; }
   .wiki-nav__link[aria-current], .site-nav__link[aria-current] { outline: 2px solid Highlight; }
+  /* 図の SVG の色は強制カラーでも変わらないため、背景だけ暗くなって文字や線が見えなくなる。
+     画像と同じく、図は白い背景のまま描いた色で表示し、外枠だけシステムの色にする */
+  .prose .diagram pre.mermaid[data-processed] {
+    forced-color-adjust: none;
+    background: #ffffff;
+    border-color: CanvasText;
+  }
+  .prose .diagram pre.mermaid[data-processed]:focus-visible { outline: 3px solid Highlight; box-shadow: none; }
 }
 
 @media print {

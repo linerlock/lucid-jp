@@ -13,3 +13,6 @@
 {{- if hugo.IsProduction }}{{ $search = $search | minify | fingerprint }}{{ end }}
 <script src="{{ $search.RelPermalink }}" defer></script>
 {{- end }}
+{{- if .Store.Get "hasMermaid" }}
+{{- partial "mermaid.html" . }}
+{{- end }}

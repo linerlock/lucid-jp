@@ -45,3 +45,5 @@ suggestionsCount = "{{ .Count }} suggestions available. Use up and down arrow ke
 suggestionsNone = "No matching pages. Press Enter to search."
 suggestionsAll = "Search all results for “{{ .Query }}”"
 wikiNavToggle = "Pages under “{{ .Title }}”"
+diagram = "Diagram"
+diagramSource = "View the diagram as text"
