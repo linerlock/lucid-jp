@@ -222,7 +222,7 @@ searchExclude: true
 | `searchSuggestions` | `true` | ヘッダーの検索窓に入力中の候補を表示する |
 | `googleFonts` | `true` | Noto Sans JP / Noto Sans Mono を Google Fonts から読み込む。`false` で OS のフォントを使用 |
 | `editURL` | なし | 編集リンクの URL。`{path}` が `content/` からのファイルパスに置き換わります |
-| `showDadsCredit` | `true` | フッターに非公式テーマである旨と出典を表示する |
+| `showDadsCredit` | `false` | フッターに非公式テーマである旨と出典を表示する |
 | `logo` | なし | ヘッダーに表示するロゴ画像のパス |
 | `favicon` | なし | ファビコンのパス（既定はテーマのアイコン） |
 | `ogImage` | なし | SNS 共有用の既定画像 |

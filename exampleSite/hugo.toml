@@ -21,6 +21,8 @@ copyright = "© 2026 Lucid JP サンプルサイト"
   description = "デジタル庁デザインシステムのアクセシビリティとタイポグラフィの考え方をもとにした、シンプルな日本語 Hugo テーマ。"
   mainSections = ["posts"]
   editURL = "https://github.com/linerlock/lucid-jp/edit/main/exampleSite/content/{path}"
+  # フッターに非公式テーマである旨と出典を表示する（テーマの既定は false）
+  showDadsCredit = true
 
 [taxonomies]
   tag = "tags"
