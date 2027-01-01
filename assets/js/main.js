@@ -20,6 +20,17 @@
     });
   }
 
+  // Wiki のサイドバー: 子メニューの開閉（リンクとは別のボタン）
+  document.querySelectorAll(".wiki-nav__toggle[aria-controls]").forEach((button) => {
+    const children = document.getElementById(button.getAttribute("aria-controls"));
+    if (!children) return;
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      children.classList.toggle("is-open", open);
+    });
+  });
+
   // 目次: 表示中の見出しをハイライト
   const tocLinks = [...document.querySelectorAll(".toc a[href^='#']")];
   if (tocLinks.length && "IntersectionObserver" in window) {

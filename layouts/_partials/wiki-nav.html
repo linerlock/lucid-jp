@@ -1,22 +1,29 @@
-{{- /* Wiki のサイドバー。現在ページ $.current と セクション $.section を受け取り再帰的に描画 */ -}}
+{{- /* Wiki のサイドバー。現在ページ $.current と セクション $.section を受け取り再帰的に描画する。
+     DADS のメニューリストに合わせ、ページへのリンクと子メニューの開閉ボタンを分ける
+     （挙動の異なる操作を 1 つの要素にまとめない）。開閉ボタンは項目の末尾に置く。
+     JavaScript が動かない環境では開閉ボタンを出さず、子メニューはすべて開いて表示する */ -}}
 {{- $current := .current }}
 <ul class="wiki-nav__list">
   {{- range .section.Pages.ByWeight }}
   {{- $isCurrent := eq . $current }}
-  {{- if .IsSection }}
-  {{- $open := or $isCurrent ($current.IsDescendant .) }}
-  <li class="wiki-nav__item wiki-nav__item--section">
-    <details{{ if $open }} open{{ end }}>
-      <summary class="wiki-nav__summary">
-        <a class="wiki-nav__link" href="{{ .RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
-      </summary>
-      {{ partial "wiki-nav.html" (dict "section" . "current" $current) }}
-    </details>
-  </li>
-  {{- else }}
   <li class="wiki-nav__item">
-    <a class="wiki-nav__link" href="{{ .RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+    {{- if and .IsSection (gt (len .Pages) 0) }}
+    {{- $isAncestor := $current.IsDescendant . }}
+    {{- $open := or $isCurrent $isAncestor }}
+    {{- $id := printf "wiki-nav-%s" (substr (md5 .RelPermalink) 0 8) }}
+    <div class="wiki-nav__row{{ if $isAncestor }} is-ancestor{{ end }}">
+      <a class="wiki-nav__link" href="{{ .RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+      <button class="wiki-nav__toggle" type="button" aria-expanded="{{ $open }}" aria-controls="{{ $id }}"
+        aria-label="{{ i18n "wikiNavToggle" (dict "Title" .LinkTitle) }}">{{ partial "icon.html" "chevron-down" }}</button>
+    </div>
+    <div id="{{ $id }}" class="wiki-nav__children{{ if $open }} is-open{{ end }}">
+      {{ partial "wiki-nav.html" (dict "section" . "current" $current) }}
+    </div>
+    {{- else }}
+    <div class="wiki-nav__row">
+      <a class="wiki-nav__link" href="{{ .RelPermalink }}"{{ if $isCurrent }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+    </div>
+    {{- end }}
   </li>
-  {{- end }}
   {{- end }}
 </ul>

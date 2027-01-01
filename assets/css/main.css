@@ -808,56 +808,104 @@ a.chip:hover { background: var(--lj-color-bg-hover); color: var(--lj-color-text)
 .layout-wiki__main, .article { min-width: 0; }
 @media (min-width: 56rem) {
   .layout-wiki { grid-template-columns: 15rem minmax(0, 1fr); gap: 3rem; }
-  .layout-wiki__sidebar { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding-block: 0.25rem 2rem; }
+  /* スクロール領域の端でフォーカス表示（線 3px + リング 2px）が切れないよう、内側に余白を取り、外側へ同じだけ広げる */
+  .layout-wiki__sidebar { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 0.375rem 0.5rem 2rem; margin-inline: -0.5rem; }
 }
 @media (max-width: 55.99rem) {
   .layout-wiki__sidebar { order: 2; border-top: 1px solid var(--lj-color-border); padding-top: 1.5rem; }
 }
 
-.wiki-nav { font-size: var(--font-size-16); line-height: var(--line-height-150); }
-.wiki-nav__root { margin-bottom: 0.5rem; font-weight: var(--font-weight-700); }
-.wiki-nav__root a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--lj-target-size); color: var(--lj-color-text); text-decoration: none; }
-.wiki-nav__root a:hover { text-decoration: underline; }
+/* サイドバー: DADS のメニューリスト（data-type="standard" / data-size="regular"）に合わせる
+   - 項目は高さ 44px 以上・角丸 8px・左右 16px。子メニューは 1 階層ごとに 1rem 字下げ
+   - 現在地は淡いアクセントの背景 + 濃いアクセントの文字 + 太字
+   - 現在地の親の項目は、背景も色も使わず太字だけで示す（DADS は淡い背景だが、
+     現在地の背景と上下に続いて 1 つの帯に見えるため）
+   - ホバーは淡いグレーの背景 + ラベルの下線
+   - 子メニューの開閉はリンクと分けたボタンで、項目の末尾の下向きシェブロン（開くと 180° 回転）
+   フォーカス表示はテーマ共通のもの（DADS より細身）を使う */
+.wiki-nav {
+  --wiki-nav-current-bg: var(--lj-color-primary-subtle);  /* indigo-3 */
+  --wiki-nav-current-text: var(--indigo-12);              /* indigo-3 上 11.8:1 */
+  --wiki-nav-current-hover-bg: var(--indigo-2);
+  --wiki-nav-hover-bg: var(--lj-color-bg-muted);          /* slate-3 */
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-130);
+  letter-spacing: 0;
+}
+.wiki-nav__title {
+  margin-bottom: 0.5rem;
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-120);
+  letter-spacing: 0;
+}
+.wiki-nav__title a {
+  display: flex; align-items: center; gap: 0.5rem;
+  min-height: var(--lj-target-size);
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
+  border-radius: var(--lj-radius-lg);
+  color: var(--lj-color-text);
+  text-decoration: none;
+}
+.wiki-nav__title a[aria-current] { background: var(--wiki-nav-current-bg); color: var(--wiki-nav-current-text); }
 .wiki-nav__list { margin: 0; padding: 0; list-style: none; }
-/* 入れ子はツリーの縦ガイド線で示し、現在地はガイド線上の短い線と文字色・太字で示す（背景色は使わない） */
-.wiki-nav__list .wiki-nav__list { margin-left: 0.85rem; padding-left: 0; border-left: 1px solid var(--lj-color-border); }
+.wiki-nav__list .wiki-nav__list { padding-left: 1rem; }
+
+.wiki-nav__row {
+  display: flex; align-items: stretch;
+  border-radius: var(--lj-radius-lg);
+}
 .wiki-nav__link {
+  flex: 1;
   display: flex; align-items: center;
-  min-height: 2.5rem;
-  padding: 0.25rem 0.5rem;
+  min-width: 0;
+  min-height: var(--lj-target-size);
+  padding: 0.625rem 1rem;
+  border-radius: var(--lj-radius-lg);
   color: var(--lj-color-text);
   text-decoration: none;
 }
 .wiki-nav__link:visited { color: var(--lj-color-text); }
-.wiki-nav__link:hover { color: var(--lj-color-text); text-decoration: underline; }
-.wiki-nav__link[aria-current] {
-  color: var(--lj-color-primary-text);
-  font-weight: var(--font-weight-700);
-}
-.wiki-nav__list .wiki-nav__list > li > .wiki-nav__link,
-.wiki-nav__list .wiki-nav__list > li > details > .wiki-nav__summary {
-  margin-left: -1px;
-  border-left: 2px solid transparent;
-  padding-left: 0.75rem;
-}
-.wiki-nav__list .wiki-nav__list > li > .wiki-nav__link:hover { border-left-color: var(--lj-color-border-strong); }
-.wiki-nav__list .wiki-nav__list > li > .wiki-nav__link[aria-current],
-.wiki-nav__list .wiki-nav__list > li > details > .wiki-nav__summary:has(> .wiki-nav__link[aria-current]) {
-  border-left-color: var(--lj-color-primary);
-}
-.wiki-nav__summary { display: flex; align-items: center; gap: 0.25rem; cursor: pointer; list-style: none; }
-.wiki-nav__summary::-webkit-details-marker { display: none; }
-.wiki-nav__summary::before {
-  content: "";
+.wiki-nav__toggle {
   flex: none;
-  width: 0.45em; height: 0.45em;
-  margin-left: 0.25rem;
-  border-right: 2px solid var(--lj-color-text-muted);
-  border-bottom: 2px solid var(--lj-color-text-muted);
-  transform: rotate(-45deg);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: var(--lj-target-size);
+  min-height: var(--lj-target-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--lj-radius-lg);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
 }
-details[open] > .wiki-nav__summary::before { transform: rotate(45deg); }
-.wiki-nav__summary .wiki-nav__link { flex: 1; padding-left: 0.25rem; font-weight: var(--font-weight-700); }
+.wiki-nav__toggle .icon { width: 1rem; height: 1rem; transition: transform 0.15s; }
+.wiki-nav__toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+
+/* 現在地と、その親の項目 */
+.wiki-nav__row:has(> .wiki-nav__link[aria-current]) {
+  background: var(--wiki-nav-current-bg);
+  color: var(--wiki-nav-current-text);
+}
+.wiki-nav__link[aria-current] { color: var(--wiki-nav-current-text); font-weight: var(--font-weight-700); }
+.wiki-nav__row.is-ancestor > .wiki-nav__link { font-weight: var(--font-weight-700); }
+
+@media (hover: hover) {
+  .wiki-nav__title a:hover,
+  .wiki-nav__link:hover,
+  .wiki-nav__toggle:hover { background: var(--wiki-nav-hover-bg); }
+  .wiki-nav__title a:hover,
+  .wiki-nav__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .wiki-nav__title a[aria-current]:hover,
+  .wiki-nav__link[aria-current]:hover,
+  .wiki-nav__row:has(> .wiki-nav__link[aria-current]) > .wiki-nav__toggle:hover { background: var(--wiki-nav-current-hover-bg); }
+}
+
+/* 子メニュー: JavaScript が動くときだけ閉じられる（動かないときはすべて開き、開閉ボタンも出さない） */
+.no-js .wiki-nav__toggle { display: none; }
+:root:not(.no-js) .wiki-nav__children:not(.is-open) { display: none; }
 
 .edit-link { display: inline-flex; align-items: center; gap: 0.35rem; min-height: var(--lj-target-size); }
 
