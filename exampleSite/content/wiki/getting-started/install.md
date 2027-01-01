@@ -37,5 +37,5 @@ theme = "hugo-lucid-jp"
 hasCJKLanguage = true
 ```
 
-> [!IMPORTANT]
+> [!WARNING]
 > `hasCJKLanguage = true` を設定しないと、要約や読了時間が正しく計算されません。
