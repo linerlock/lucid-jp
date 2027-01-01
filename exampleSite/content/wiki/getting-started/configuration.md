@@ -11,7 +11,7 @@ weight: 20
 | `params.googleFonts` | `true` | Noto Sans JP を Google Fonts から読み込む |
 | `params.toc` | `true` | 目次を表示する |
 | `params.editURL` | なし | 「このページを編集」リンクの URL |
-| `params.showDadsCredit` | `true` | フッターに出典を表示する |
+| `params.showDadsCredit` | `false` | フッターに非公式テーマである旨と出典を表示する |
 
 ## Wiki セクションを作る
 

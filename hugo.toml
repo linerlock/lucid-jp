@@ -6,8 +6,8 @@
 [params]
   # Google Fonts から Noto Sans JP / Noto Sans Mono を読み込むか
   googleFonts = true
-  # フッターに DADS ベースであることの表記を出す（非公式表記・出典）
-  showDadsCredit = true
+  # フッターに DADS ベースであることの表記を出す（非公式表記・出典）。既定では出さない
+  showDadsCredit = false
   # 記事・Wiki ページに目次を表示（ページ側の toc: false で無効化）
   toc = true
   # ホームに表示する最新記事数
