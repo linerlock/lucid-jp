@@ -174,14 +174,14 @@ searchExclude: true
 {{</* /callout */>}}
 ```
 
-`type` は `info`（既定）・`success`・`warning`・`error` です。GitHub 形式のアラートも同じ見た目で表示されます。
+`type` は `info`（既定）・`success`・`warning`・`error` です。GitHub 形式のアラート記法で書いても、同じコールアウトとして表示されます。
 
 ```markdown
 > [!NOTE]
 > 補足情報です。
 ```
 
-`[!NOTE]` `[!TIP]` `[!IMPORTANT]` `[!WARNING]` `[!CAUTION]` に対応しています。
+`[!NOTE]` と `[!IMPORTANT]` は info、`[!TIP]` は success、`[!WARNING]` は warning、`[!CAUTION]` は error の見た目になります。見出しは「補足」「重要」「ヒント」「注意」「警告」です。
 
 ### 折りたたみ
 

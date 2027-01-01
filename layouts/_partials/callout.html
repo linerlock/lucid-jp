@@ -1,7 +1,7 @@
 {{- /* DADS の「ノティフィケーションバナー」風コールアウト。
      引数: dict "type" (info|success|warning|error|note|tip|important|caution) "title" "content" */ -}}
 {{- $type := lower (.type | default "info") }}
-{{- $map := dict "note" "info" "info" "info" "tip" "success" "success" "success" "important" "warning" "warning" "warning" "caution" "error" "error" "error" "danger" "error" }}
+{{- $map := dict "note" "info" "info" "info" "tip" "success" "success" "success" "important" "info" "warning" "warning" "caution" "error" "error" "error" "danger" "error" }}
 {{- $variant := index $map $type | default "info" }}
 {{- $title := .title | default (i18n $type) | default (i18n "info") }}
 <div class="callout callout--{{ $variant }}" role="note">
