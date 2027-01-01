@@ -1,0 +1,30 @@
+{{- /* Mermaid の読み込み（```mermaid のコードブロックがあるページだけ）
+
+     mermaid.min.js はビルド時に CDN から取得し、チェックサムを検証したうえで自サイトから配信する
+     （閲覧者のブラウザは外部に接続しない）。ネットワークのない環境でビルドするときは、
+     同じファイルをサイト側の assets/js/vendor/mermaid.min.js に置くとそちらを使う */ -}}
+{{- $version := "13.0.0" }}
+{{- $integrity := "sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" }}
+{{- $mermaid := resources.Get "js/vendor/mermaid.min.js" }}
+{{- if not $mermaid }}
+  {{- $url := printf "https://cdn.jsdelivr.net/npm/mermaid@%s/dist/mermaid.min.js" $version }}
+  {{- with try (resources.GetRemote $url) }}
+    {{- with .Err }}
+      {{- errorf "Mermaid を取得できませんでした（%s）: %s" $url . }}
+    {{- else with .Value }}
+      {{- $actual := (. | fingerprint "sha384").Data.Integrity }}
+      {{- if ne $actual $integrity }}
+        {{- errorf "Mermaid のチェックサムが一致しません（%s）: 期待値 %s / 実際 %s" $url $integrity $actual }}
+      {{- end }}
+      {{- $mermaid = . | resources.Copy (printf "js/mermaid-%s.min.js" $version) }}
+    {{- else }}
+      {{- errorf "Mermaid を取得できませんでした（%s）" $url }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- with $mermaid }}
+  {{- $init := resources.Get "js/mermaid-init.js" }}
+  {{- if hugo.IsProduction }}{{ $init = $init | minify | fingerprint }}{{ end }}
+<script src="{{ .RelPermalink }}" defer></script>
+<script src="{{ $init.RelPermalink }}" defer></script>
+{{- end }}
